@@ -26,6 +26,7 @@ Projektia varten luodaan seuraava hakemistorakenne:
 ## Juurihakemisto 
 Projektin juurihakemistossa on pääohjelma `app.js` sekä itse tehdyt kirjastot sekä ulkoisten kirjastojen lataamiseen tarvittavat tiedostot. Tiedostojen nimet ja käyttötarkoitukset ilmenevät seuraavasta taulukosta.
 | Tiedosto | Käyttötarkoitus | 
+|---|---|
 `app.js`| Varsinainen Express-sovellus, projektin pääohjelma 
 `postgres-tools.js` | Moduuli tietokantaoperaatioiden suorittamiseen
 `settings.json`| Sovelluksen asetukset
@@ -34,14 +35,11 @@ Projektin juurihakemistossa on pääohjelma `app.js` sekä itse tehdyt kirjastot
 `.gitignore` | Estää node.js:n roskatiedostojen päivitykset etärepositorioon
 
 ## Public
-Hakemistosta löytyvät alihakemistot sivujen staattisille elementeille, kuten *css*-tiedostoille, kuville, kuvakkeille ja selainpään javascript-koodille.
+Hakemistosta löytyvät alihakemistot sivujen staattisille elementeille, kuten **css**-tiedostoille, kuville, kuvakkeille ja selainpään javascript-koodille.
 
 ## Views
-Hakemistossa sijaitsevat *handlebars*-sivupohjat kullekin sivuston sivulle. Sivupohjissa on sivun *body*-osan elementit. *head*-elementin sisältö on määritelty tiedostossa *main.handlebars* ja se on tallennettu alihakemistoon *layouts*.
+Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Sivupohjissa on sivun `body`-osan elementit. `head`-elementin sisältö on määritelty tiedostossa `main.handlebars` ja se on tallennettu alihakemistoon `layouts`.
 
 ## docs
-Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta *pictures*.
+Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta `pictures`.
 
-
-
-## Public
