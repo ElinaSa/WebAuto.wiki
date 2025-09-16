@@ -1,8 +1,7 @@
 # Autolainausten web-pohjainen seurantasovellus
 
-## Alkutoimet
-Koneelle on jo aiemmin asennettu node.js-ympäristö. Jos sitä ei ole valmiina, sen voi ladata osoitteesta: [http://nodejs.org/en](http://nodejs.org/en). Projektia varten luodaan repositorio GitHubiin ja repositorioon luodaan gitignore-tiedosto, jonka malliksi valitaan Node.
-ElinaSa on luonut repositorion ja lisännyt käyttöoikeudet ryhmän jäsenille katalav, HexHM ja jvehmanen.
+Sovellus mahdollistaa autojen seurannan älypuhelimella tai tietokoneen avulla. Sovellus toteutetaan *Node.js-palvelimella*. Se käyttää sivujen dynaamisen sisällön tuottamiseen *Express* ja *Express-Handlebars* -kirjastoja. Sovellus hakee tiedot *PostgreSQL*-tietokannasta. Tietokantaa ylläpidetään Python-pohjaisella työpöytäsovelluksella. Työpöytäsovellus löytyy seuraavista repositorioista:
 
-Repositorio on kloonattu paikalliselle koneelle ja `package.json`-tiedosto on luotu komennolla
+Opettajille tarkoitettu hallintasovellus: [https://github.com/TiViOpetus/Autolainaus_hallinta](url)
 
+Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.com/TiViOpetus/Autolainaus_Asiakas
