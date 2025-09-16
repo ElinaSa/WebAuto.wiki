@@ -1,4 +1,4 @@
-tarkoutus saada yhteen paikkaan linkkejä joista voi löytää tietoa tai ohjeita eri asioista
+Tämän sivun tarkoitus on saada yhteen paikkaan linkkejä, joista voi löytää tietoa tai ohjeita eri asioista sovelluksen kehittämiseen liittyen.
 
 ## Node
 
