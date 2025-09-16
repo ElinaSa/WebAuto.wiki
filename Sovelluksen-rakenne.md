@@ -17,3 +17,7 @@ Tavoitteena on pitää pääohjelma `app.js` mahdollisimman lyhyenä ja helposti
 | Kirjasto | Käyttötarkoitus | 
 |---|---|
 postgres-tools | Tietokantaan liittyvät operaatiot
+
+# Projektin hakemistorakenne
+Projektia varten luodaan seuraava hakemistorakenne:
+
