@@ -21,3 +21,4 @@ postgres-tools | Tietokantaan liittyvät operaatiot
 # Projektin hakemistorakenne
 Projektia varten luodaan seuraava hakemistorakenne:
 
+<img width="349" height="767" alt="image" src="https://github.com/user-attachments/assets/465e2c25-3e67-4165-9b96-8e62a9e593ee" />
