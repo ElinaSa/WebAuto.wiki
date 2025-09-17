@@ -10,5 +10,11 @@ https://github.com/TiViOpetus/NodeHarjoituksia/wiki - Mikan laaja esimerkki
 ## Javascript 
 
 
-https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki - sovellusrajapintojen rakentaminen tietokannan ja web-sovelluksen välille
+https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki - sovellusrajapintojen rakentaminen tietokannan ja web-sovelluksen välille, tiivistelmä javascript-ohjelmoinnista
 
+
+## Esimerkkejä
+
+https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/getPGData.js - esimerkki asynkronisesta datan lukemisesta tietokannasta 
+https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js - esimerkki asynkronisesta datan kirjoittamisesta tietokantaan 
+https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars - esimerkki taulukon tuottamisesta handlebars-sivulle 
