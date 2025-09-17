@@ -5,3 +5,7 @@ Sovellus mahdollistaa autojen seurannan älypuhelimella tai tietokoneen avulla. 
 Opettajille tarkoitettu hallintasovellus: [https://github.com/TiViOpetus/Autolainaus_hallinta](url)
 
 Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.com/TiViOpetus/Autolainaus_Asiakas
+
+# Esimerkkejä ja ohjeita
+
+Tiivistelmä javascript-ohjelmoinnista https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki/1.-JavaScript
