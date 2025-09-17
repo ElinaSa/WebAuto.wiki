@@ -16,5 +16,7 @@ https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki - sovellusrajapintojen rak
 ## Esimerkkejä
 
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/getPGData.js - esimerkki asynkronisesta datan lukemisesta tietokannasta 
+
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js - esimerkki asynkronisesta datan kirjoittamisesta tietokantaan 
+
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars - esimerkki taulukon tuottamisesta handlebars-sivulle 
