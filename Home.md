@@ -6,9 +6,5 @@ Opettajille tarkoitettu hallintasovellus: [https://github.com/TiViOpetus/Autolai
 
 Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.com/TiViOpetus/Autolainaus_Asiakas
 
-# Esimerkkejä ja ohjeita
 
-Tiivistelmä javascript-ohjelmoinnista https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki/1.-JavaScript
-Esimerkki asynkronisesta datan lukemisesta tietokannasta https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/getPGData.js
-Esimerkki asynkronisesta datan kirjoittamisesta tietokantaan https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js
-Esimerkki taulukon tuottamisesta handlebars-sivulle https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars
+
