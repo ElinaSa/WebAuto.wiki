@@ -20,3 +20,15 @@ https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/getPGData.js - esimerkk
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js - esimerkki asynkronisesta datan kirjoittamisesta tietokantaan 
 
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars - esimerkki taulukon tuottamisesta handlebars-sivulle 
+
+
+## Kirjastojen viralliset sivut
+
+https://nodejs.org/en
+
+https://expressjs.com/
+
+https://handlebarsjs.com/
+
+https://node-postgres.com/apis/pool
+
