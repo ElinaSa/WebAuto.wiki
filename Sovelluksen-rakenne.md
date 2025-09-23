@@ -40,6 +40,22 @@ Hakemistosta löytyvät alihakemistot sivujen staattisille elementeille, kuten *
 ## Views
 Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Sivupohjissa on sivun `body`-osan elementit. `head`-elementin sisältö on määritelty tiedostossa `main.handlebars` ja se on tallennettu alihakemistoon `layouts`.
 
+```
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node-kertaus</title>
+</head>
+<body>
+    {{{body}}}
+</body>
+</html>
+
+```
+`{{{body}}}` on paikkamerkki varsinaisille handlebars-sivuille. Niissä on vain html body-elementtiin kuuluvia osia.
+
 ## docs
 Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta `pictures`.
 
