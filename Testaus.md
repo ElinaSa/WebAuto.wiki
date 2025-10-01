@@ -7,3 +7,10 @@ Yksikkötestausta (unit testing) tehdään **Jest**-kirjaston avulla. Kirjasto a
 },
 ```
 Visual Studio Codea varten on useita laajennuksia, jotka mahdollistavat automatisoidun testien suorittamisen. Tässä projektissa käytetään **Jest**-laajennusta, jonka tekijä on **Orta**. Laajennuksen asennuksen jälkeen testitulokset saadaan näkyviin Visual Studio Coden vasemman reunan kuvakepalkista **tests**-painikkeella. Kun JavaScript-tiedosto tallennetaan, testit suoritetaan automaattisesti.
+
+![Jest-laajennus](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestausVSCode.png)
+
+# Testien kirjoittaminen
+Testit kirjoitetaan testitiedostoihin. Perinteisesti Jest-kirjastossa on tehty oma testi kullekin testattavalle luokalle tai funktiolle. Nykyisin kirjasto mahdollistaa useamman testin tallentamisen samaa testitiedostoon. Jotta testaussovellukset löytävät testit, ne on nimettävä oikealla tavalla
+
+[text](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestResults.png)
