@@ -11,6 +11,7 @@ Visual Studio Codea varten on useita laajennuksia, jotka mahdollistavat automati
 ![Jest-laajennus](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestausVSCode.png)
 
 Testien tila näkyy myös ikkunan alareunan tilarivillä: 
+
 ![Jest status](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestResults.png)
 
 # Testien kirjoittaminen
@@ -51,3 +52,35 @@ describe('a string to describe the module to be tested', () => {
 
 })
 ```
+
+## Synkronisen koodin testaaminen
+Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty **callback**-funktioita, **promise**- tai **async-await** -rakenteita, testin kirjoittaminen on suoraviivaista:
+
+```javascript
+// A test code for function named someFunction from module importedModule
+    test('testing someFunction', () => {
+          
+        // Call the function and check if returned results are correct
+        expect (importedModule.someFunction(parameters)).toBe(expectedValue);
+        });
+
+```
+
+## Asynkronisen koodin testaaminen
+Seuraavassa esimerkissä testataan postgres-tools -moduulin asynkronista funktiota:
+
+```javascript
+// A test code for async function named someFunction for module importedModule
+   test('testing someFunction', () => {
+
+      // Call the function and check if returned results are correct
+      importedModule.someFunction(parameters)then((returnValue) => {
+          expect(returnValue).toBe(expectedValue);
+      });
+   })
+```
+
+## Tulosten vertaaminen
+Funktioita ja olioiden ominaisuuksia testattaessa voidaan käyttää erilaisia vertailuja (matchers). Usein halutaan tutkia palauttaako funktio jonkin tietyn arvon. Silloin käytetään `toBe`-vertailua. Se ei kuitenkaan yleensä toimi objektien vertailussa, koska verrattava olio ja testin tulos sijaitsevat eri muistipaikoissa. Olioiden vertailussa voi käyttää `toEqual`-vertailua. Esim. tietokantakyselyt palauttavat olioita, jolloin vertailu voisi olla esi. seuraava: `expect(resultset.rows).toEqual(correctResultset);`.
+
+[Esimerkkejä vertailusta](https://jestjs.io/docs/using-matchers)
