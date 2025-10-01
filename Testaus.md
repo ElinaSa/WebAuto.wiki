@@ -10,7 +10,44 @@ Visual Studio Codea varten on useita laajennuksia, jotka mahdollistavat automati
 
 ![Jest-laajennus](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestausVSCode.png)
 
-# Testien kirjoittaminen
-Testit kirjoitetaan testitiedostoihin. Perinteisesti Jest-kirjastossa on tehty oma testi kullekin testattavalle luokalle tai funktiolle. Nykyisin kirjasto mahdollistaa useamman testin tallentamisen samaa testitiedostoon. Jotta testaussovellukset löytävät testit, ne on nimettävä oikealla tavalla
+Testien tila näkyy myös ikkunan alareunan tilarivillä: 
+![Jest status](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestResults.png)
 
-[text](https://github.com/ElinaSa/WebAuto/blob/development/docs/pictures/JestTestResults.png)
+# Testien kirjoittaminen
+Testit kirjoitetaan testitiedostoihin. Perinteisesti Jest-kirjastossa on tehty oma testi kullekin testattavalle luokalle tai funktiolle. Nykyisin kirjasto mahdollistaa useamman testin tallentamisen samaa testitiedostoon. Jotta testaussovellukset löytävät testit, ne on nimettävä oikealla tavalla: `moduuli.test.js`, `moduuli`-sana korvataan testattavan moduulin nimellä. 
+
+Testausta varten moduulin luokat ja funktiot on julkaistava. Tämä tehdään moduulin lopussa olevalla komennolla `module.exports`. Joskus joudutaan testausta varten julkaisemaan kirjastosta komponentteja, joita ei tarvitse normaalisti moduulia (kirjastoa) käytettäessä julkaista. Esim. testattaessa moduulin `postgres-tools.js` toimintoja
+
+```javascript
+module.exports = {pool, insertQuery, selectQuery, getFreeVehicles, getVehiclesInUse, getVehicleDetails, 
+getVehicleDetails2, getDiary, runQueryWithValues, getLocationByReg, getVehicleData };
+```
+Testitiedostossa tuodaan testattava moduuli `require`-komennolla:
+```javascript
+const pgTools =require('./postgres-tools')
+```
+> :warning: Vaikka testattava moduuli on samassa hakemistossa testaustiedoston kanssa, sen polku pitää määritellä. Tästä syystä projektin juuressa olevien moduulien eteen pitää muistaa lisätä `./` Huomaa unix-tyyppinen hakemistoerotin.
+
+## Useamman testin sijoittaminen samaan tiedostoon
+Jos halutaan suorittaa useampia testejä yhdessä testaustiedostossa, testit on sijoitettava `describe`-funktion sisälle:
+
+```javascript
+// Container function to include several test functions
+describe('a string to describe the module to be tested', () => {
+
+  // 1st test for object or function in the module
+  test('a string to identify function or object etc to be tested', () => {
+
+  ...
+
+  });
+
+  // 2nd test for object or function in the module
+  test('a string to identify function or object etc to be tested', () => {
+
+  ...
+
+  });
+
+})
+```
