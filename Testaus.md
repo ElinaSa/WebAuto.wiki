@@ -54,7 +54,7 @@ describe('a string to describe the module to be tested', () => {
 ```
 
 ## Synkronisen koodin testaaminen
-Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty **callback**-funktioita, **promise**- tai **async-await** -rakenteita, testin kirjoittaminen on suoraviivaista:
+Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty callback-funktioita, promise- tai async-await -rakenteita, testin kirjoittaminen on suoraviivaista:
 
 ```javascript
 // A test code for function named someFunction from module importedModule
