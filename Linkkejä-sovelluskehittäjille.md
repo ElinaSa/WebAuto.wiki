@@ -32,3 +32,5 @@ https://handlebarsjs.com/
 
 https://node-postgres.com/apis/pool
 
+https://github.com/TiViOpetus/Webkesa2023/wiki/2.-Responsiiviset-sivustot
+esimerkkejä miten toteuttaa responsiiviset sivut
