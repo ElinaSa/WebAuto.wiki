@@ -21,6 +21,8 @@ https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js - esime
 
 https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars - esimerkki taulukon tuottamisesta handlebars-sivulle 
 
+https://github.com/TiViOpetus/Webkesa2023/wiki/2.-Responsiiviset-sivustot- esimerkkejä miten toteuttaa responsiiviset sivut
+
 
 ## Kirjastojen viralliset sivut
 
@@ -32,5 +34,3 @@ https://handlebarsjs.com/
 
 https://node-postgres.com/apis/pool
 
-https://github.com/TiViOpetus/Webkesa2023/wiki/2.-Responsiiviset-sivustot
-esimerkkejä miten toteuttaa responsiiviset sivut
