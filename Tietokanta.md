@@ -370,11 +370,60 @@ CREATE ROLE websovellus WITH
 COMMENT ON ROLE websovellus IS 'Rasekon autolainaussovelluksen websovellus';
 ```
 Autojen tilatiedon saamiseksi luodaan näkymä `autojen_tila`, jota käytetään sivulla `vehicleList.handlebars`:
-
-SKRIPTI
+```
+CREATE VIEW autojen_tila AS
+(
+         SELECT auto.rekisterinumero,
+            auto.merkki,
+            auto.malli,
+            auto.henkilomaara,
+            auto.automaatti,
+            'vapaana'::text AS status
+           FROM auto
+          WHERE auto.kaytettavissa = true
+        EXCEPT
+         SELECT auto.rekisterinumero,
+            auto.merkki,
+            auto.malli,
+            auto.henkilomaara,
+            auto.automaatti,
+            'vapaana'::text AS status
+           FROM auto
+             JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
+          WHERE auto.kaytettavissa = true AND lainaus.palautus IS NULL
+) UNION
+ SELECT auto.rekisterinumero,
+    auto.merkki,
+    auto.malli,
+    auto.henkilomaara,
+    auto.automaatti,
+    'ajossa'::text AS status
+   FROM auto
+     JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
+  WHERE auto.kaytettavissa = true AND lainaus.palautus IS NULL;
+```
 
 `websovellus`-käyttäjälle annetaan `SELECT`ja `REFERENCES`-oikeudet näkymään.
 
 Näkymä `aktiivinen_ajo` hakee tietokannasta ajossa olevan auton tiedot. Sitä käytetään `vehicleDetail.handlebars`-sivun tuottamiseen.
 
-SKRIPTI 
+```
+-- View: public.aktiivinen_ajo
+
+-- DROP VIEW public.aktiivinen_ajo;
+
+CREATE OR REPLACE VIEW public.aktiivinen_ajo
+ AS
+ SELECT rekisterinumero,
+    (etunimi::text || ' '::text) || sukunimi::text AS kuljettaja,
+    tarkoitus,
+    otto
+   FROM ajopaivakirja
+  WHERE palautus IS NULL;
+
+ALTER TABLE public.aktiivinen_ajo
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.aktiivinen_ajo TO postgres;
+GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
+```
