@@ -12,6 +12,8 @@ const pool = new Pool({
     database: 'autolainaus'
 });
 ```
+:warning: Tarkasta itselläsi käytössä oleva portti, se voi olla myös esimerkiksi 5433 tai 5434.
+
 Käyttäjällä `websovellus` on seuraavat oikeudet tietokantaobjekteihin:
 | Objekti | Tyyppi | Oikeudet | Sovellus |
 |---|---|---|---|
