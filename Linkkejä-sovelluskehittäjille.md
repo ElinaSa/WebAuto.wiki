@@ -23,6 +23,10 @@ https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars
 
 https://github.com/TiViOpetus/Webkesa2023/wiki/2.-Responsiiviset-sivustot- esimerkkejä miten toteuttaa responsiiviset sivut
 
+## CSS-määrityksen yksiköistä
+
+https://www.w3schools.com/cssref/css_units.php
+
 
 ## Kirjastojen viralliset sivut
 
