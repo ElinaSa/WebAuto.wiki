@@ -229,7 +229,8 @@ ALTER TABLE IF EXISTS public.siirto
     OWNER to postgres;
 ```
 
-## Työpöytäsovelluksen näkymät (views)
+## Näkymät (views)
+Työpöytäsovelluksen näkymien alkuperäinen dokumentaatio [Autolainaus hallinta -sovelluksen repositoriossa](https://github.com/TiViOpetus/Autolainaus_hallinta)
 
 Autoittain:
 
