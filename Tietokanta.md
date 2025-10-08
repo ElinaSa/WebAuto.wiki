@@ -347,4 +347,23 @@ GRANT SELECT, REFERENCES ON TABLE public.ajopaivakirja TO autolainaus;
 GRANT ALL ON TABLE public.ajopaivakirja TO postgres;
 
 ```
+## Web-sovelluksen näkymät
+Selainpohjaista sovellusta ajatellen tietokantaan tehtiin uusia näkymiä. Niiden käyttämiseen luotiin uusi käyttäjärooli `websovellus`.
 
+Käyttäjätunnus voidaan luoda seuraavalla komennolla:
+```psql
+-- Role: websovellus
+-- DROP ROLE IF EXISTS websovellus;
+
+CREATE ROLE websovellus WITH
+  LOGIN
+  NOSUPERUSER
+  INHERIT
+  NOCREATEDB
+  NOCREATEROLE
+  NOREPLICATION
+  NOBYPASSRLS
+  ENCRYPTED PASSWORD 'SCRAM-SHA-256$4096:NSUUOJxWJke5wlHtmeuQgQ==$I57FUoLT0h2bwoKCWQw1Mm5Hd2wl+dL6rLvOlfKXplo=:LfUm1EKht+yEMDBAce9zanRsaGy7rSj5Nn9tCmJKfks=';
+
+COMMENT ON ROLE websovellus IS 'Rasekon autolainaussovelluksen websovellus';
+```
