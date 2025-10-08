@@ -367,3 +367,12 @@ CREATE ROLE websovellus WITH
 
 COMMENT ON ROLE websovellus IS 'Rasekon autolainaussovelluksen websovellus';
 ```
+Autojen tilatiedon saamiseksi luodaan näkymä `autojen_tila`, jota käytetään sivulla `vehicleList.handlebars`:
+
+SKRIPTI
+
+`websovellus`-käyttäjälle annetaan `SELECT`ja `REFERENCES`-oikeudet näkymään.
+
+Näkymä `aktiivinen_ajo` hakee tietokannasta ajossa olevan auton tiedot. Sitä käytetään `vehicleDetail.handlebars`-sivun tuottamiseen.
+
+SKRIPTI 
