@@ -9,6 +9,12 @@ Sovelluksen sivut on tallennettu `views`-hakemistoon. Sivuissa on HTML-dokumenti
 `/diary` | Kaikkien autojen ajopäiväkirjat yhdessä taulukossa |Tulosjoukko: `diaryData`. Sarakkeet: kts [tietokantadokumentaatio](https://github.com/TiViOpetus/Autolainaus_hallinta/wiki/Yll%C3%A4pit%C3%A4jille#ajop%C3%A4iv%C3%A4kirja)
 
 ## Vehiclelist
+Sivulla näkyvät kaikki autot kortteina. Alle 600 px leveydellä autot ovat yhdessä sarakkeessa. Suuremmilla resoluutioilla korkeintaan 4 sarakkeessa.
 
 TÄHÄN KUVA SIVUSTA KUN TOIMII HALUTUSTI
+
+Painikkeilla avataan auton tarkemmat tiedot VehicleDetail-sivulta.
+
+## VehicleDetail
+Auton käyttäjän tiedot ja ajon tarkoitus sekä aloitusaika näkyvät
 
