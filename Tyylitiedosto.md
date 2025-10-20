@@ -54,3 +54,4 @@ Handlebars-tiedostossa voidaan valita elementin luokka dynaamisesti sivun render
     </div>
 </body>
 ```
+Esimerkissä ajoneuvon tila, joka on luettavissa `{{status}}`-muuttujasta, valitsee oikean tyylin luokan kuten `.card-ajossa`tai `.card-vapaana` tai painikkeen tyylin `.ajossa-btn`tai `.vapaana-btn`.
