@@ -29,3 +29,28 @@ Koko sivua koskeva mediakysely määrittelee alle 600 px leveiden näyttöjen to
     } 
 }
 ```
+## Luokkien dynaaminen valinta
+
+Handlebars-tiedostossa voidaan valita elementin luokka dynaamisesti sivun renderöintidatan perusteella. Tästä syystä osa luokkien nimistä on suomeksi. Tietokannasta saatavan suomenkielisen tiedon perusteella valitaan sopiva luokka tiedon näyttämiseen. Seuraavassa esimerkissä on `vehiclelist.handlebars`-tiedostossa tehtyjä tyyliasetuksia:
+
+```handlebars
+<body>
+    <!-- Main container of the page is card-group -->
+    <div class="card-group">
+
+        <!-- Loop through vehicle list and render dynamic data -->
+        {{#each vehicleList}}
+
+        <!-- Create a card for every vehicle and set style according to status -->
+        <div class="card-{{status}}"><img class="vehicle-image" src="/images/{{rekisterinumero}}.png" />
+            <div class="card-body">
+                <h4 class="card-title">{{rekisterinumero}} <br>on {{status}}</h4>
+                <p class="card-text">{{merkki}} {{malli}}<br />henkilömäärä {{henkilomaara}}<br />automaatti {{automaatti}}</p>
+                    <!-- add link to individual vehicle and style it as a button -->
+                    <a class="{{status}}-btn" href="http://localhost:8080/vehicleDetail?register={{rekisterinumero}}">Näytä</a>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</body>
+```
