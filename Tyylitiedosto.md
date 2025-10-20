@@ -56,4 +56,4 @@ Handlebars-tiedostossa voidaan valita elementin luokka dynaamisesti sivun render
 ```
 Esimerkissä ajoneuvon tila, joka on luettavissa `{{status}}`-muuttujasta, valitsee oikean tyylin luokan kuten `.card-ajossa`tai `.card-vapaana` tai painikkeen tyylin `.ajossa-btn`tai `.vapaana-btn`.
 
-> :warning: Painikkeet on toteutettu hyperlinkkeinä, jotka muotoillaan näyttämään painikkeilta. Koodissa linkki on määritelty seuraavasti: <a class="{{status}}-btn" href="http://localhost:8080/vehicleDetail?register={{rekisterinumero}}">Näytä</a>`. Siinä sivun osoite viittaa paikalliseen koneeseen. Tätä ei voi käyttää tuotantoympäristössä, vaan URL-osoitteen pitää viitata todelliseen palvelimeen sen DNS-nimellä.
+> :warning: Painikkeet on toteutettu hyperlinkkeinä, jotka muotoillaan näyttämään painikkeilta. Koodissa linkki on määritelty seuraavasti: `<a class="{{status}}-btn" href="http://localhost:8080/vehicleDetail?register={{rekisterinumero}}">Näytä</a>`. Siinä sivun osoite viittaa paikalliseen koneeseen. Tätä ei voi käyttää tuotantoympäristössä, vaan URL-osoitteen pitää viitata todelliseen palvelimeen sen DNS-nimellä.
