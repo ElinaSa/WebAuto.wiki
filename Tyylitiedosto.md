@@ -2,6 +2,12 @@
 
 Sovelluksen tyylit on määritelty tiedostossa `style.css`. Se sijaitsee `public\css`-hakemistossa. Käytettävä tyylitiedosto on määritelty `main.handlebars`-tiedostossa, joka on tallennettu hakemistoon `views\layouts`.
 
+## Sivuston värit 
+
+Sivujen elementeissä käytetään Rasekon graafisen ohjeistuksen mukaisia värejä.
+<img width="917" height="490" alt="image" src="https://github.com/user-attachments/assets/587c0e30-9ec4-4b18-8908-f8ee2a7d8c8a" />
+
+
 ## CSS-luokat
 
 Tyylimäärityksissä käytettävät luokat ilmenevät seuraavasta taulukosta.
