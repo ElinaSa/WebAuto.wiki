@@ -16,7 +16,8 @@ Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnuksena Ras
     </div>
 </div>
 ```
-<img width="970" height="269" alt="image" src="https://github.com/user-attachments/assets/8d691733-631d-420a-8b4e-e6781ef606a9" />
+<img width="964" height="263" alt="image" src="https://github.com/user-attachments/assets/9f07495e-3097-4858-9557-e96a296828c4" />
+
 
 Kun oletuslomakerakenne luodaan Visual Studio Codessa, `form`-elementin `method`-attribuuttia ei automaattisesti määritellä, jolloin oletustoiminto on `GET`, jonka seurauksena käyttäjätunnus ja salasana näkyvät URL-osoitteessa. `POST`-metodi sijoittaa lomakkeen kenttien arvot sivun `body`-elementtiin, kun lähetyspainiketta painetaan. Silloin, kun tiedot ovat sivun body-elementissä, reititys tehdään `POST`-metodilla ja data luetaan `body`-elementistä:
 
@@ -38,7 +39,7 @@ Kirjautumistiedot käsitellään reitityksessä ja tulos näytetään `welcome.h
     </div>
 </body>
 ```
-<img width="924" height="218" alt="image" src="https://github.com/user-attachments/assets/02b90a17-e76b-493a-9b7b-e7473914ec1e" />
+<img width="790" height="219" alt="image" src="https://github.com/user-attachments/assets/7d2cc93b-7d95-4e23-b524-0cdb0c156f01" />
 
 # Käyttäjän pitäminen kirjautuneena
 HTTP- ja HTTPS-protokollaa käytettäessä ei muodosteta samanlaista istuntoa (session) kuin perinteisissä asiakas-palvelin -sovelluksissa. Kun käyttäjä suorittaa jonkin operaation ja siirrytään uudelle sivulle, tunnistautumistiedot eivät ole enää käytettävissä, koska teknisesti on kyseessä uusi istunto. Eräs ratkaisu ongelmaan on tallentaa käyttäjän tiedot *evästeeseen* (cookie), joka tallentuu selainkoneeseen. Silloin, kun koneella on eväste käytössään käyttäjätunnuksen ja salasanan asemesta tarkistetaan evästeen tiedot. Jos ne löytyvät selainkoneesta eivätkä ne ole ajallisesti vanhentuneita, voidaan jatkaa palvelimen käyttämistä. Palvelin pitää tietoja keskusmuistissaan tai tallentaa ne sopivaan tietokantaan. Toinen yleisesti käytetty menetelmä on *JWT (JSON Web Tokens)*, joka tarjoaa hieman erilaisen tavan ylläpitää käyttäjätietoja.
@@ -116,5 +117,6 @@ Esimerkissä aloitussivun `/ index.handlebars`-lomake lähettää käyttäjätun
 
 `/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään ne konsolilla. Käyttäjän nimi ja istunnon vanhenemishetki näytetään myös `cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste.
 
+<img width="642" height="278" alt="image" src="https://github.com/user-attachments/assets/fb32fec2-e050-46ca-be30-5a5488c851bb" />
 
 
