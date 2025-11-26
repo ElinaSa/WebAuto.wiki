@@ -429,3 +429,120 @@ ALTER TABLE public.aktiivinen_ajo
 GRANT ALL ON TABLE public.aktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 ```
+## webajot
+```sql
+-- View: public.webajot
+
+-- DROP VIEW public.webajot;
+
+CREATE OR REPLACE VIEW public.webajot
+ AS
+ SELECT rekisterinumero,
+    tarkoitus,
+    (sukunimi::text || ' '::text) || etunimi::text AS nimi,
+    otto,
+    palautus
+   FROM ajopaivakirja
+  ORDER BY rekisterinumero, otto DESC;
+
+ALTER TABLE public.webajot
+    OWNER TO postgres;
+COMMENT ON VIEW public.webajot
+    IS 'tiivistetty ajopäiväkirja web-sovellusta varten';
+
+GRANT ALL ON TABLE public.webajot TO postgres;
+GRANT SELECT ON TABLE public.webajot TO websovellus;
+
+```
+
+- webrekisterit
+
+
+```sql
+-- View: public.webrekisterit
+
+-- DROP VIEW public.webrekisterit;
+
+CREATE OR REPLACE VIEW public.webrekisterit
+ AS
+ SELECT DISTINCT rekisterinumero
+   FROM webajot
+  ORDER BY rekisterinumero;
+
+ALTER TABLE public.webrekisterit
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webrekisterit TO postgres;
+GRANT SELECT ON TABLE public.webrekisterit TO websovellus;
+
+```
+
+- webtarkoitus
+
+```
+-- View: public.webtarkoitukset
+
+-- DROP VIEW public.webtarkoitukset;
+
+CREATE OR REPLACE VIEW public.webtarkoitukset
+ AS
+ SELECT DISTINCT tarkoitus
+   FROM webajot
+  ORDER BY tarkoitus;
+
+ALTER TABLE public.webtarkoitukset
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webtarkoitukset TO postgres;
+GRANT SELECT ON TABLE public.webtarkoitukset TO websovellus;
+
+
+```
+
+-webkuljettaja
+
+
+```sql
+-- View: public.webkuljettajat
+
+-- DROP VIEW public.webkuljettajat;
+
+CREATE OR REPLACE VIEW public.webkuljettajat
+ AS
+ SELECT DISTINCT nimi
+   FROM webajot
+  ORDER BY nimi;
+
+ALTER TABLE public.webkuljettajat
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webkuljettajat TO postgres;
+GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
+
+```
+-webuser
+
+```sql
+-- Table: public.webuser
+
+-- DROP TABLE IF EXISTS public.webuser;
+
+CREATE TABLE IF NOT EXISTS public.webuser
+(
+    email character varying(200) COLLATE pg_catalog."default" NOT NULL,
+    password character varying(64) COLLATE pg_catalog."default" NOT NULL,
+    user_role character varying(30) COLLATE pg_catalog."default" NOT NULL DEFAULT 'opiskelija'::character varying,
+    CONSTRAINT webuser_pkey PRIMARY KEY (email)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.webuser
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.webuser FROM websovellus;
+
+GRANT ALL ON TABLE public.webuser TO postgres;
+
+GRANT REFERENCES, SELECT ON TABLE public.webuser TO websovellus;
+```
