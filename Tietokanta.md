@@ -548,7 +548,7 @@ GRANT ALL ON TABLE public.webuser TO postgres;
 
 GRANT REFERENCES, SELECT ON TABLE public.webuser TO websovellus;
 ```
-### Web_autojen_tila -näkymä
+### web_autojen_tila -näkymä
 ```sql
 -- View: public.web_autojen_tila
 
