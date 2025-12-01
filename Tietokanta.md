@@ -431,7 +431,7 @@ ALTER TABLE public.aktiivinen_ajo
 GRANT ALL ON TABLE public.aktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 ```
-## webajot
+### webajot
 ```sql
 -- View: public.webajot
 
@@ -457,7 +457,7 @@ GRANT SELECT ON TABLE public.webajot TO websovellus;
 
 ```
 
-- webrekisterit
+### webrekisterit
 
 
 ```sql
@@ -479,7 +479,7 @@ GRANT SELECT ON TABLE public.webrekisterit TO websovellus;
 
 ```
 
-- webtarkoitus
+### webtarkoitus
 
 ```
 -- View: public.webtarkoitukset
@@ -501,7 +501,7 @@ GRANT SELECT ON TABLE public.webtarkoitukset TO websovellus;
 
 ```
 
--webkuljettaja
+### webkuljettaja
 
 
 ```sql
@@ -522,7 +522,7 @@ GRANT ALL ON TABLE public.webkuljettajat TO postgres;
 GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
 
 ```
--webuser
+### webuser
 
 ```sql
 -- Table: public.webuser
