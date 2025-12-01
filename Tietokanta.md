@@ -24,6 +24,8 @@ ajopaivakirja | näkymä | select, reference (rx) | työpöytä, web
 autoittain | näkymä | select, reference (rx) | työpöytä, web
 autojen_tila | näkymä | select, reference (rx) | web
 aktiivinen_ajo | näkymä | select, reference (rx) | web
+web_autojen_tila | näkymä | select, reference (rx) | web
+
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
 
@@ -546,7 +548,7 @@ GRANT ALL ON TABLE public.webuser TO postgres;
 
 GRANT REFERENCES, SELECT ON TABLE public.webuser TO websovellus;
 ```
-## Web_autojen_tila -näkymä
+### Web_autojen_tila -näkymä
 ```sql
 -- View: public.web_autojen_tila
 
