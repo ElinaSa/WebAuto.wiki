@@ -8,6 +8,8 @@ Ulkoiset kirjastot ladataan **Node Package Manager** -komennoilla **NPM**-reposi
 |---|---|---|
 Express | URL-reititys ja sivujen renderöinti | `npm install express`
 Express-Handlebars | Sivumallinne (template) dynaamisen datan esittämiseen | `npm install express-handlebars`
+Express-session | Evästeet istuntotietojen tallentamiseen | `npm install express-session`
+dotenv | Ympäristömuuttujien käsittely | `npm install dotenv`
 pg | PostgreSQL-tietokantojen käyttäminen | `npm install pg`
 pg-pool | Useiden samanaikaisten tietokantayhteyksien tuki | `npm install pg-pool`
 
@@ -21,7 +23,8 @@ postgres-tools | Tietokantaan liittyvät operaatiot
 # Projektin hakemistorakenne
 Projektia varten luodaan seuraava hakemistorakenne:
 
-<img width="349" height="767" alt="image" src="https://github.com/user-attachments/assets/465e2c25-3e67-4165-9b96-8e62a9e593ee" />
+<img width="304" height="697" alt="kansiorakenne_updated drawio" src="https://github.com/user-attachments/assets/ac572ad6-4921-4f12-824b-df4d1cb61dc8" />
+
 
 ## Juurihakemisto 
 Projektin juurihakemistossa on pääohjelma `app.js` sekä itse tehdyt kirjastot sekä ulkoisten kirjastojen lataamiseen tarvittavat tiedostot. Tiedostojen nimet ja käyttötarkoitukset ilmenevät seuraavasta taulukosta.
@@ -59,6 +62,7 @@ Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Si
 > :bulb: Jos haluat kirjoittaa Handlebars-tiedostoon kommentteja, se tehdään näin: `{{!-- This is a comment --}}`.
 
 Useammalla sivulla käytetty valikko `menu.handlebars` on tallennettu `views\partials`-hakemistoon. Yksittäisillä sivuilla valikko tuodaan näkyviin seuraavasti:
+
 ```html
 <body> 
     {{>menu}}   
@@ -84,7 +88,6 @@ Useammalla sivulla käytetty valikko `menu.handlebars` on tallennettu `views\par
     </div>
 </body>
 ```
-
 Huomaa merkintätapa `{{> partials_tiedoston_nimi}}`.
 
 ## docs
