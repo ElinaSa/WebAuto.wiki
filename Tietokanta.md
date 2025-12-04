@@ -597,3 +597,77 @@ GRANT ALL ON TABLE public.web_autojen_tila TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.web_autojen_tila TO websovellus;
 
 ```
+### webajot_localtime aika asetukset
+
+```sql
+-- View: public.webajot_localtime
+
+-- DROP VIEW public.webajot_localtime;
+
+CREATE OR REPLACE VIEW public.webajot_localtime
+ AS
+ SELECT rekisterinumero,
+    tarkoitus,
+    (sukunimi::text || ' '::text) || etunimi::text AS nimi,
+    (otto AT TIME ZONE 'Europe/Helsinki'::text) AS otettu,
+    (palautus AT TIME ZONE 'Europe/Helsinki'::text) AS palautettu
+   FROM ajopaivakirja
+  ORDER BY rekisterinumero, otto DESC;
+
+ALTER TABLE public.webajot_localtime
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webajot_localtime TO postgres;
+GRANT SELECT, REFERENCES ON TABLE public.webajot_localtime TO websovellus;
+
+```
+
+### webajopaivakirja
+
+```sql
+
+-- View: public.webajopaivakirja
+
+-- DROP VIEW public.webajopaivakirja;
+
+CREATE OR REPLACE VIEW public.webajopaivakirja
+ AS
+ SELECT rekisterinumero,
+    tarkoitus,
+    (sukunimi::text || ' '::text) || etunimi::text AS nimi,
+    to_char(otto, 'YYYY-MM-DD HH24:MI:SS'::text) AS otettu,
+    to_char(palautus, 'YYYY-MM-DD HH24:MI:SS'::text) AS palautettu
+   FROM ajopaivakirja
+  WHERE palautus IS NOT NULL
+  ORDER BY rekisterinumero, otto DESC;
+
+ALTER TABLE public.webajopaivakirja
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webajopaivakirja TO postgres;
+GRANT SELECT, REFERENCES ON TABLE public.webajopaivakirja TO websovellus;
+```
+
+### webaktiivinen_ajo
+
+```sql
+-- View: public.webaktiivinen_ajo
+
+-- DROP VIEW public.webaktiivinen_ajo;
+
+CREATE OR REPLACE VIEW public.webaktiivinen_ajo
+ AS
+ SELECT rekisterinumero,
+    (etunimi::text || ' '::text) || sukunimi::text AS kuljettaja,
+    tarkoitus,
+    to_char(otto, 'YYYY-MM-DD HH24:MI:SS'::text) AS otto
+   FROM ajopaivakirja
+  WHERE palautus IS NULL;
+
+ALTER TABLE public.webaktiivinen_ajo
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webaktiivinen_ajo TO postgres;
+GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
+
+```
