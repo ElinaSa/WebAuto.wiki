@@ -12,6 +12,10 @@ https://github.com/TiViOpetus/NodeHarjoituksia/wiki - Mikan laaja esimerkki
 
 https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki - sovellusrajapintojen rakentaminen tietokannan ja web-sovelluksen välille, tiivistelmä javascript-ohjelmoinnista
 
+## Leaflet
+
+https://github.com/MikaVainio/handlebarsTesting - Web-karttojen toteuttaminen Leaflet-kirjaston avulla
+
 
 ## Esimerkkejä
 
