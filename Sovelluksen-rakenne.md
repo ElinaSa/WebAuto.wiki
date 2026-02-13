@@ -93,3 +93,25 @@ Huomaa merkintätapa `{{> partials_tiedoston_nimi}}`.
 ## docs
 Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta `pictures`.
 
+# Handlebars-sivut
+
+| Handlebars-sivun nimi | käyttötarkoitus | URL |
+|---|---|---|
+main | Elementtien asettelu |
+login | Sisäänkirjautuminen |
+welcome | Näyttää sisään kirjautuneen käyttäjän tiedot |
+menu | Sivunavigointi |
+vehicles | Ajoneuvojen tiedot taulukkona |
+vehiclelist | Ajoneuvojen tiedot kortteina |
+vehicleDetail
+vehicleDiary |
+vehiclePosition |
+diary | 
+diaryTax |
+filterDiary |
+filteredDiary
+iconList
+index
+invalidPassword
+invalidUserName
+notAuthorized
