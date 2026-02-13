@@ -7,7 +7,7 @@ Ajoneuvojen paikannustiedot saadaan `app.paikannin.com`-osoitteesta API-kutsujen
 Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. 
 
 API-kysely palauttaa seuraavan tulosjoukon (esimerkki poimittu repositoriosta Raision-seudun-koulutuskuntayhtymä/WebAuto) :
-```
+```json
 [
   {
     "altitude": 0,
