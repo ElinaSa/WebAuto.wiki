@@ -18,3 +18,6 @@ GeoJSON-objekti voi edustaa aluetta (Geometry), paikallisesti rajattua kokonaisu
 
 GeoJSONin tukemia geometriatyyppeja ovat piste (Point), viivamerkkijono (LineString), monikulmio (Polygon), monipiste (MultiPoint), monilinjamerkkijono (MultiLineString), monipolvi (Multipolygon) ja geometriakokoelma (GeometryCollection).
 
+[Esimerkkejä GeoJsonin käytöstä Leafletissä](https://leafletjs.com/examples/geojson/)
+
+
