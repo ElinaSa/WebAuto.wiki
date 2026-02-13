@@ -84,3 +84,10 @@ Seuraavassa esimerkissä testataan postgres-tools -moduulin asynkronista funktio
 Funktioita ja olioiden ominaisuuksia testattaessa voidaan käyttää erilaisia vertailuja (matchers). Usein halutaan tutkia palauttaako funktio jonkin tietyn arvon. Silloin käytetään `toBe`-vertailua. Se ei kuitenkaan yleensä toimi objektien vertailussa, koska verrattava olio ja testin tulos sijaitsevat eri muistipaikoissa. Olioiden vertailussa voi käyttää `toEqual`-vertailua. Esim. tietokantakyselyt palauttavat olioita, jolloin vertailu voisi olla esi. seuraava: `expect(resultset.rows).toEqual(correctResultset);`.
 
 [Esimerkkejä vertailusta](https://jestjs.io/docs/using-matchers)
+
+# APIn testaaminen
+
+APIa voisi testata esim. Postmanin avulla. Tällä kertaa kuitenkin päädyimme lataamaan VS Codeen Bruno-laajennuksen. Kun laajennus on ladattu nettisivuilta, se pitää vielä asentaa VS Coden laajennuksissa. 
+Muita VS Codelle sopivia vaihtoehtoja olisi mm. Thunder Client, EchoAPI ja REST Client.
+
+[Brunon lataussivu](https://www.usebruno.com/downloads)
