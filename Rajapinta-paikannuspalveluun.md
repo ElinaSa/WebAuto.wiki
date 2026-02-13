@@ -4,14 +4,16 @@ Vanhoja esimerkkejä ulkoisten rajapintojen käyttämisestä Node.js-sovellukses
 
 # Paikannin.com -palvelu
 Ajoneuvojen paikannustiedot saadaan `app.paikannin.com`-osoitteesta API-kutsujen avulla. Seuraavassa esimerkissä haetaan Rasekon kaikkien ajoneuvojen nykyinen sijainti URL-osoitteesta `https://app.paikannin.com/public/api/devices/location/allpublic`.
+
+Esimerkit poimittu repositoriosta Raision-seudun-koulutuskuntayhtymä/WebAuto.
+
 Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. 
 
-
-<img width="1278" height="750" alt="APIKEY" src="https://github.com/user-attachments/assets/b917480d-daa6-49f5-8c9b-7dd0f0bdc682" />
-
+<img width="1120" height="655" alt="image" src="https://github.com/user-attachments/assets/ffca7d34-6fc2-4bda-9fb2-87e7e656417d" />
 
 
-API-kysely palauttaa seuraavan tulosjoukon (esimerkki poimittu repositoriosta Raision-seudun-koulutuskuntayhtymä/WebAuto) :
+
+API-kysely palauttaa seuraavan tulosjoukon:
 
 ```json
 [
