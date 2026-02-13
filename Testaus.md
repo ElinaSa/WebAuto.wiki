@@ -87,7 +87,10 @@ Funktioita ja olioiden ominaisuuksia testattaessa voidaan käyttää erilaisia v
 
 # APIn testaaminen
 
-APIa voisi testata esim. Postmanin avulla. Tällä kertaa kuitenkin päädyimme lataamaan VS Codeen Bruno-laajennuksen. Kun laajennus on ladattu nettisivuilta, se pitää vielä asentaa VS Coden laajennuksissa. 
-Muita VS Codelle sopivia vaihtoehtoja olisi mm. Thunder Client, EchoAPI ja REST Client.
+APIa voisi testata esim. Postmanin avulla. Tällä kertaa kuitenkin päädyimme lataamaan VS Codeen laajennuksen. Kun laajennus on ladattu nettisivuilta, se pitää vielä asentaa VS Coden laajennuksissa. 
 
-[Brunon lataussivu](https://www.usebruno.com/downloads)
+VS Codelle sopivia vaihtoehtoja olisi mm. Bruno, Thunder Client, EchoAPI ja REST Client.
+
+Brunoa kokeiltiin, mutta sen käyttö ei tuntunut kovin selkeältä. [Bruno](https://www.usebruno.com/downloads) 
+[Thunder Client](https://www.thunderclient.com/)
+[text](url)
