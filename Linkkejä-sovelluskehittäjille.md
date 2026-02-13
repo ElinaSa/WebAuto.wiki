@@ -16,6 +16,9 @@ https://github.com/MikaVainio/PostgreSQL-WEB-API/wiki - sovellusrajapintojen rak
 
 https://github.com/MikaVainio/handlebarsTesting - Web-karttojen toteuttaminen Leaflet-kirjaston avulla
 
+## Swagger UI 
+
+https://swagger.io/tools/swagger-ui/download/ - Swagger UI REST API Documentation Toolin lataussivu
 
 ## Esimerkkejä
 
