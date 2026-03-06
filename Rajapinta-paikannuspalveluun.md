@@ -9,6 +9,8 @@ Esimerkit poimittu repositoriosta Raision-seudun-koulutuskuntayhtymä/WebAuto.
 
 Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. 
 
+** Avain on tallennettu Vainion Dropboxiin.** Se löytyy myös Vainion sähköpostista ja luokan opekoneelta. Lopullisessa sovelluksessa se tallennetaan `env`- tiedostoon ja muistetaan lisätä gitignore.
+
 <img width="1120" height="655" alt="image" src="https://github.com/user-attachments/assets/ffca7d34-6fc2-4bda-9fb2-87e7e656417d" />
 
 
