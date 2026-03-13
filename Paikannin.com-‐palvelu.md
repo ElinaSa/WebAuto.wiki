@@ -115,6 +115,16 @@ API-kysely palauttaa seuraavan tulosjoukon:
   }
 ]
 ```
+
+# Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
+
+Fetch on Javascriptin käyttämä kirjasto.
+
+Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutsujen tekemistä varten. Käyttäjän selain hakee auton paikkatiedon `.handlebars`-tiedostoon upotetun skriptin perusteella oman palvelimen kautta. Auton paikantamiseen ja kartan piirtämiseen tarvittava koodi on seuraava:
+
+```handlebars
+
+```
 Palvelinsovelluksen `app.js`-tiedostossa on URL-reititys, joka palauttaa tarvittavat tiedot. Seuraavassa esimerkissä annetaan esimerkkinä kiinteät paikkatiedot:
 
 ```javascript
@@ -141,16 +151,6 @@ app.get('/api/vehiclePositionData', (req,res) =>{
 ```
 Silloin kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reititys käyttää `fetch`-funktiota lukeakseen tiedot `paikannin.com`in API-kutsujen avulla. Ne on suojattu API-avaimella, joka on lisättävä API-kutsun otsaketietoihin (HTTP header).
 
-
-# Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
-
-Fetch on Javascriptin käyttämä kirjasto.
-
-Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutsujen tekemistä varten. Käyttäjän selain hakee auton paikkatiedon `.handlebars`-tiedostoon upotetun skriptin perusteella oman palvelimen kautta. Auton paikantamiseen ja kartan piirtämiseen tarvittava koodi on seuraava:
-
-```handlebars
-
-```
 
 
 # Paikannin-palvelun käyttäminen Requests-kirjaston avulla.
