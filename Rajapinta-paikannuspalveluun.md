@@ -9,7 +9,7 @@ Esimerkit poimittu repositoriosta Raision-seudun-koulutuskuntayhtymä/WebAuto.
 
 Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. 
 
-**Avain on tallennettu Vainion Dropboxiin.** Se löytyy myös Vainion sähköpostista ja luokan opekoneelta. Lopullisessa sovelluksessa se tallennetaan `env`- tiedostoon ja muistetaan lisätä gitignore.
+**Avain on tallennettu Vainion Dropboxiin.** Se löytyy myös Vainion sähköpostista ja luokan opekoneelta. Lopullisessa sovelluksessa se tallennetaan `.env`- tiedostoon ja muistetaan lisätä gitignore, jolla estetään `.env`in päivittäminen repositorioon.
 
 <img width="1120" height="655" alt="image" src="https://github.com/user-attachments/assets/ffca7d34-6fc2-4bda-9fb2-87e7e656417d" />
 
@@ -118,3 +118,38 @@ API-kysely palauttaa seuraavan tulosjoukon:
   }
 ]
 ```
+Palvelinsovelluksen `app.js`-tiedostossa on URL-reititys, joka palauttaa tarvittavat tiedot. Seuraavassa esimerkissä annetaan esimerkkinä kiinteät paikkatiedot:
+
+```javascript
+app.get('/api/vehiclePositionData', (req,res) =>{
+    console.log(req.query)
+    register = req.query.register
+
+
+    // Example data as JavaScript object from external source
+    // let data = {key: value}
+    let data = {lat: 60.4786,
+                lon: 22.1636,
+                register: register
+    }
+
+
+    // Convert data to JSON
+    let jsonData = JSON.stringify(data)
+
+
+    // Send JSON data as response
+    res.json(jsonData)
+})
+```
+
+
+# Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
+
+Fetch on Javascriptin käyttämä kirjasto.
+
+Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutsujen tekemistä varten. Käyttäjän selain hakee auton paikkatiedon `.handlebars`-tiedostoon upotetun skriptin perusteella oman palvelimen kautta. Auton paikantamiseen ja kartan piirtämiseen tarvittava koodi on seuraava:
+
+```handlebars
+
+
