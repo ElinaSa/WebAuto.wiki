@@ -120,6 +120,11 @@ API-kysely palauttaa seuraavan tulosjoukon:
 
 Fetch on Javascriptin käyttämä kirjasto.
 
+Järjestelmässä käytetään API-kutsuja. Selainkäyttäjä saa omalta sovelluspalvelimelta dataa rajapinnan (Application Interface, API) kautta. Oma palvelin puolestaan hakee ajoneuvon sijaintitiedot **paikannin.com**-palvelun rajapinnan kautta. Sen käyttämiseen tarvitaan erillinen avain (API key), joka on vain oman palvelimen käytössä. Sitä ei milloinkaan paljasteta selainsovellukselle. Toimintaperiaate ilmenee seuraavasta kaaviosta:
+
+<img width="439" height="261" alt="APIKEY" src="https://github.com/user-attachments/assets/8d5386c8-ad87-423d-8118-92614d65f6de" />
+
+
 Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutsujen tekemistä varten. Käyttäjän selain hakee auton paikkatiedon `.handlebars`-tiedostoon upotetun skriptin perusteella oman palvelimen kautta. Auton paikantamiseen ja kartan piirtämiseen tarvittava koodi on seuraava:
 
 ```handlebars
