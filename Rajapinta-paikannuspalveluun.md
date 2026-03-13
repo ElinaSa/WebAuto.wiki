@@ -142,6 +142,7 @@ app.get('/api/vehiclePositionData', (req,res) =>{
     res.json(jsonData)
 })
 ```
+Silloin kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reititys käyttää `fetch`-funktiota lukeakseen tiedot `paikannin.com`in API-kutsujen avulla. Ne on suojattu API-avaimella, joka on lisättävä API-kutsun otsaketietoihin (HTTP header).
 
 
 # Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
@@ -152,4 +153,15 @@ Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutsujen tekemist
 
 ```handlebars
 
+```
 
+
+# Paikannin-palvelun käyttäminen Requests-kirjaston avulla.
+
+Pyhtonilla käytetään Requests-kirjastoa.
+
+**Requests** on kirjasto, jonka avulla Python-sovellus pystyy hakemaan dataa Web-palveluista. Seuraavassa koodikatkelmassa on esimerkki kirjaston käyttämisestä. Kirjasto asennetaan komennolla `pip install requests`.
+
+```python
+
+```
