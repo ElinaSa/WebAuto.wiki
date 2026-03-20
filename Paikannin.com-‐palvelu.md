@@ -6,6 +6,14 @@ Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityk
 
 **Avain on tallennettu Vainion Dropboxiin.** Se löytyy myös Vainion sähköpostista ja luokan opekoneelta. Lopullisessa sovelluksessa se tallennetaan `.env`- tiedostoon ja muistetaan lisätä gitignore, jolla estetään `.env`in päivittäminen repositorioon.
 
+> ⚠️ Jos `.env` on jo jo tallennettu (trackattu) Gitiin, lisääminen .gitignoreen ei poista sitä historiasta. Tällöin `.env` on poistettava Gitin välimuistista komennoilla:
+```
+git rm --cached .env
+git add .gitignore
+git commit -m "Poistetaan .env seurannasta ja lisätään se gitignoreen"
+
+```
+
 <img width="1120" height="655" alt="image" src="https://github.com/user-attachments/assets/ffca7d34-6fc2-4bda-9fb2-87e7e656417d" />
 
 
