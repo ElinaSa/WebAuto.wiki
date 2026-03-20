@@ -116,7 +116,7 @@ API-kysely palauttaa seuraavan tulosjoukon:
 
 # Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
 
-Fetch on Javascriptin käyttämä kirjasto.
+Fetch on Javascriptin käyttämä kirjasto ja se on tuettuna node.js:ssä, nykyään sitä ei tarvitse erikseen asentaa.
 
 Järjestelmässä käytetään API-kutsuja. Selainkäyttäjä saa omalta sovelluspalvelimelta dataa rajapinnan (Application Interface, API) kautta. Oma palvelin puolestaan hakee ajoneuvon sijaintitiedot **paikannin.com**-palvelun rajapinnan kautta. Sen käyttämiseen tarvitaan erillinen avain (API key), joka on vain oman palvelimen käytössä. Sitä ei milloinkaan paljasteta selainsovellukselle. Toimintaperiaate ilmenee seuraavasta kaaviosta:
 
