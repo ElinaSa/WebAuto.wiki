@@ -12,7 +12,7 @@ const pool = new Pool({
     database: 'autolainaus'
 });
 ```
-:warning: Tarkasta itselläsi käytössä oleva portti, se voi olla myös esimerkiksi 5433 tai 5434.
+> :warning: Tarkasta itselläsi käytössä oleva portti, se voi olla myös esimerkiksi 5433 tai 5434.
 
 Käyttäjällä `websovellus` on seuraavat oikeudet tietokantaobjekteihin:
 | Objekti | Tyyppi | Oikeudet | Sovellus |
@@ -678,3 +678,4 @@ GRANT ALL ON TABLE public.webaktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
 
 ```
+> ⚠️  Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija           `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if userRole == 'opiskelija'`.
