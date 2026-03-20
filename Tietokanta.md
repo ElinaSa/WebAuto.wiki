@@ -678,4 +678,4 @@ GRANT ALL ON TABLE public.webaktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
 
 ```
-> ⚠️  Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija           `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if userRole == 'opiskelija'`.
+> ⚠️  Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija           `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if user_role == 'opiskelija'`.
