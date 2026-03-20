@@ -25,6 +25,12 @@ autoittain | näkymä | select, reference (rx) | työpöytä, web
 autojen_tila | näkymä | select, reference (rx) | web
 aktiivinen_ajo | näkymä | select, reference (rx) | web
 web_autojen_tila | näkymä | select, reference (rx) | web
+webaktiivinen_ajo | TARKISTA ETTÄ NÄMÄ TAULUT OVAT MYÖS ITSELLÄ!
+webajopaivakirja |
+webkuljettajat |
+webrekisterit |
+webuser |
+
 
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
