@@ -2,7 +2,7 @@
 
 Palvelimen asetukset ovat seuraavat:
 
-```
+```javascript
 // Määritellään tietokantayhteyden parametrit
 const pool = new Pool({
     user: 'websovellus',
