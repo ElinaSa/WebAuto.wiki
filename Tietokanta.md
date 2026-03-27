@@ -38,7 +38,7 @@ Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
 
 ## Tietokannan taulut (tables)
 
-Lainaaja:
+### Lainaaja:
 ```sql
 -- Table: public.lainaaja
 
@@ -78,7 +78,7 @@ COMMENT ON COLUMN public.lainaaja.ajokorttiluokka
 COMMENT ON COLUMN public.lainaaja.sahkoposti
     IS 'Rasekon sähköpostiosoite';
 ```
-Ajoneuvotyyppi:
+### Ajoneuvotyyppi:
 ```sql
 -- Table: public.ajoneuvotyyppi
 
@@ -101,7 +101,7 @@ GRANT INSERT, DELETE, SELECT, UPDATE, REFERENCES ON TABLE public.ajoneuvotyyppi 
 
 GRANT ALL ON TABLE public.ajoneuvotyyppi TO postgres;
 ```
-Auto:
+### Auto:
 ```sql
 -- Table: public.auto
 
@@ -140,7 +140,7 @@ GRANT ALL ON TABLE public.auto TO postgres;
 COMMENT ON TABLE public.auto
     IS 'Ajoneuvon perustiedot';
 ```
-Tarkoitus:
+### Tarkoitus:
 ```sql
 -- Table: public.tarkoitus
 
@@ -163,7 +163,7 @@ GRANT INSERT, DELETE, SELECT, TRIGGER, UPDATE, REFERENCES ON TABLE public.tarkoi
 
 GRANT ALL ON TABLE public.tarkoitus TO postgres;
 ```
-Lainaus:
+### Lainaus:
 ```sql
 -- Table: public.lainaus
 
@@ -215,7 +215,7 @@ COMMENT ON COLUMN public.lainaus.hetu
 COMMENT ON COLUMN public.lainaus.palautus
     IS 'Palautuksen päivä ja kellonaika';
 ```
-Siirto:
+### Siirto:
 ```sql
 -- Table: public.siirto
 
@@ -243,7 +243,7 @@ ALTER TABLE IF EXISTS public.siirto
 ## Näkymät (views)
 Työpöytäsovelluksen näkymien alkuperäinen dokumentaatio [Autolainaus hallinta -sovelluksen repositoriossa](https://github.com/TiViOpetus/Autolainaus_hallinta)
 
-Autoittain:
+### Autoittain:
 
 ```sql
 -- View: public.autoittain
@@ -275,7 +275,7 @@ GRANT SELECT, REFERENCES ON TABLE public.autoittain TO autolainaus;
 GRANT ALL ON TABLE public.autoittain TO postgres;
 
 ```
-Vapaana:
+### Vapaana:
 
 ```sql
 -- View: public.vapaana
@@ -302,7 +302,7 @@ GRANT ALL ON TABLE public.vapaana TO postgres;
 
 ```
 
-Ajossa:
+### Ajossa:
 
 ```sql
 -- View: public.ajossa
@@ -329,7 +329,7 @@ GRANT SELECT, REFERENCES ON TABLE public.ajossa TO autolainaus;
 GRANT ALL ON TABLE public.ajossa TO postgres;
 
 ```
-Ajopäiväkirja:
+### Ajopäiväkirja:
 
 ```sql
 -- View: public.ajopaivakirja
@@ -380,6 +380,8 @@ CREATE ROLE websovellus WITH
 
 COMMENT ON ROLE websovellus IS 'Rasekon autolainaussovelluksen websovellus';
 ```
+### autojen_tila
+
 Autojen tilatiedon saamiseksi luodaan näkymä `autojen_tila`, jota käytetään sivulla `vehicleList.handlebars`:
 ```sql
 CREATE VIEW autojen_tila AS
@@ -416,6 +418,8 @@ CREATE VIEW autojen_tila AS
 
 `websovellus`-käyttäjälle annetaan `SELECT`ja `REFERENCES`-oikeudet näkymään.
 
+### aktiivinen_ajo
+
 Näkymä `aktiivinen_ajo` hakee tietokannasta ajossa olevan auton tiedot. Sitä käytetään `vehicleDetail.handlebars`-sivun tuottamiseen.
 
 ```sql
@@ -439,6 +443,7 @@ GRANT ALL ON TABLE public.aktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 ```
 ### webajot
+
 ```sql
 -- View: public.webajot
 
@@ -465,7 +470,6 @@ GRANT SELECT ON TABLE public.webajot TO websovellus;
 ```
 
 ### webrekisterit
-
 
 ```sql
 -- View: public.webrekisterit
