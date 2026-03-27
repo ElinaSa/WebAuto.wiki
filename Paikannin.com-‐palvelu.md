@@ -246,3 +246,6 @@ response = requests.get(url, headers=headers)
 # Tulostetaan response JSON muodossa.
 print(response.json())
 ```
+
+Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on EchoAPI-laajennuksen avulla tehty kysely ajoneuvon sijainnista:
+<img width="1120" height="655" alt="EchoApi" src="https://github.com/user-attachments/assets/616785e2-6915-4523-9074-bab34a4298ef" />
