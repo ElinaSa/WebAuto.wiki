@@ -608,7 +608,8 @@ GRANT ALL ON TABLE public.web_autojen_tila TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.web_autojen_tila TO websovellus;
 
 ```
-### webajot_localtime aika asetukset
+### webajot_localtime 
+Aika-asetukset
 
 ```sql
 -- View: public.webajot_localtime
