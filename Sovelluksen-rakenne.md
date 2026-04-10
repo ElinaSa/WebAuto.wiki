@@ -95,26 +95,29 @@ Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen
 
 # Handlebars-sivut
 
-| Handlebars-sivun nimi | käyttötarkoitus | URL |
+| Handlebars-sivun nimi | käyttötarkoitus | selaimen URL |
 |---|---|---|
-main | Elementtien asettelu |
-login | Sisäänkirjautuminen |
-welcome | Näyttää sisään kirjautuneen käyttäjän tiedot |
-menu | Sivunavigointi |
-vehicles | Ajoneuvojen tiedot taulukkona |
-vehiclelist | Ajoneuvojen tiedot kortteina |
-vehicleDetail
-vehicleDiary |
-vehiclePosition |
-diary | 
-diaryTax |
-filterDiary |
-filteredDiary
+main | Elementtien asettelu | -
+menu | Sivunavigointi | -
+index | Sisäänkirjautuminen | `/`
+welcome | Näyttää sisään kirjautuneen käyttäjän tiedot | `welcome`
+vehiclelist | Kaikkien ajoneuvojen tiedot kortteina | `vehiclelist`
+diary | Kaikkien ajoneuvojen ajot taulukkomuodossa | `diary`
+filterDiary | Ajojen suodattamisen arvojen valinta | `filterDiary`
+filteredDiary | Suodatuksessa valittujen arvojen mukainen ajopäiväkirja |
+vehicleDetail | Ajossa olevan ajoneuvon tiedot | `vehicleDetail?register=[rekisterinumero]`
+vehiclePosition | Ajossa olevan ajoneuvon sijainti | `vehiclePosition?register=[rekisterinumero]`
+vehicleDiary | Ajoneuvon kaikki ajot taulukkona | `vehicleDiary?register=[rekisterinumero]`
+diaryTax | Ajotiedot verottajan vaatimusten mukaisesti |
+
+
 iconList
-index
-invalidPassword
-invalidUserName
-notAuthorized
+invalidPassword | Virheilmoitus salasana |
+invalidUserName | Virheilmoitus käyttäjätunnus |
+notAuthorized |  Virheilmoitus käyttäjärooli / oikeudet | 
+
+_vehicles | Ajoneuvojen tiedot taulukkona |_
+
 
 ### Handlebarsin päivitys
 
