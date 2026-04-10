@@ -118,7 +118,7 @@ notAuthorized
 
 ### Handlebarsin päivitys
 
-GitHubin Dependapot alerts antoi varoituksen package-lock.jsonin haavoittuvuuksista ja kehotti päivittämään handelbarsin version.
+GitHubin Dependapot alerts antoi varoituksen package-lock.jsonin haavoittuvuuksista ja kehotti päivittämään handlebarsin version.
 
 Version päivitys käy helpoiten terminaalissa komennolla `npm install handlebars@latest`.
 Haavoittuvuuksien korjaamiseksi annetaan komento `npm audit fix`.
