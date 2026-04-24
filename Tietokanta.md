@@ -291,7 +291,7 @@ CREATE TABLE IF NOT EXISTS public.paikkatieto
 ```
 
 
-## Näkymät (views)
+## Työpöytäsovelluksen näkymät (views)
 Työpöytäsovelluksen näkymien alkuperäinen dokumentaatio [Autolainaus hallinta -sovelluksen repositoriossa](https://github.com/TiViOpetus/Autolainaus_hallinta)
 
 ### Autoittain:
