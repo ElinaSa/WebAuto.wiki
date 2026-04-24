@@ -33,6 +33,7 @@ webtarkoitukset | näkymä | select, reference (rx) | web
 webuser | taulu | select, reference (rx) | web
 paikkatieto | taulu | select, insert, reference (rwx) | työpöytä, web
 webpaikkatieto | taulu | insert, delete, select, update (adrw)  | web
+osasto | taulu | insert, delete, select, update (adrw) | työpöytä web
 
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
@@ -239,6 +240,34 @@ TABLESPACE pg_default;
 
 ALTER TABLE IF EXISTS public.siirto
     OWNER to postgres;
+```
+
+### osasto (uusi taulu lisätty)
+``` sql
+-- Table: public.osasto
+
+-- DROP TABLE IF EXISTS public.osasto;
+
+CREATE TABLE IF NOT EXISTS public.osasto
+(
+    osasto character varying(30) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT osasto_pkey PRIMARY KEY (osasto)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.osasto
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.osasto FROM autolainaus;
+REVOKE ALL ON TABLE public.osasto FROM websovellus;
+
+GRANT INSERT, DELETE, SELECT, UPDATE ON TABLE public.osasto TO autolainaus;
+
+GRANT ALL ON TABLE public.osasto TO postgres;
+
+GRANT SELECT ON TABLE public.osasto TO websovellus;
+
 ```
 ## Websovelluksen taulut
 
