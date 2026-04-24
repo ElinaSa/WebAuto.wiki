@@ -571,7 +571,7 @@ GRANT SELECT ON TABLE public.webrekisterit TO websovellus;
 
 ```
 
-### webtarkoitus
+### webtarkoitukset
 
 ```sql
 -- View: public.webtarkoitukset
