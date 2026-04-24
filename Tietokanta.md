@@ -32,6 +32,7 @@ webrekisterit | näkymä | select, reference (rx) | web
 webtarkoitukset | näkymä | select, reference (rx) | web
 webuser | taulu | select, reference (rx) | web
 paikkatieto | taulu | select, insert, reference (rwx) | työpöytä, web
+webpaikkatieto | taulu | insert, delete, select, update (adrw)  | web
 
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
@@ -708,6 +709,36 @@ ALTER TABLE public.webaktiivinen_ajo
 GRANT ALL ON TABLE public.webaktiivinen_ajo TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
 
+```
+### webpaikkatieto
+
+```
+-- Table: public.webpaikkatieto
+ 
+-- DROP TABLE IF EXISTS public.webpaikkatieto;
+ 
+CREATE TABLE IF NOT EXISTS public.webpaikkatieto
+(
+    paikkatietoid integer NOT NULL,
+    lainausnumero integer NOT NULL,
+    kaupunki character varying(30) COLLATE pg_catalog."default" NOT NULL,
+    katunumero character varying(10) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT webpaikkatieto_pkey PRIMARY KEY (paikkatietoid)
+)
+ 
+TABLESPACE pg_default;
+ 
+ALTER TABLE IF EXISTS public.webpaikkatieto
+    OWNER to postgres;
+ 
+REVOKE ALL ON TABLE public.webpaikkatieto FROM autolainaus;
+REVOKE ALL ON TABLE public.webpaikkatieto FROM websovellus;
+ 
+GRANT INSERT, DELETE, SELECT, UPDATE ON TABLE public.webpaikkatieto TO autolainaus;
+ 
+GRANT ALL ON TABLE public.webpaikkatieto TO postgres;
+ 
+GRANT INSERT, DELETE, SELECT, UPDATE ON TABLE public.webpaikkatieto TO websovellus;
 ```
 > ⚠️  Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija           `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if user_role == 'opiskelija'`.
 
