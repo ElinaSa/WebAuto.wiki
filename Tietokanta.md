@@ -36,7 +36,7 @@ paikkatieto | taulu | select, insert, reference (rwx) | työpöytä, web
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
 
-## Tietokannan taulut (tables)
+## Työpöytäsovelluksen tietokannan taulut (tables)
 
 ### Lainaaja:
 ```sql
@@ -239,6 +239,57 @@ TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.siirto
     OWNER to postgres;
 ```
+## Websovelluksen taulut
+
+### webuser
+
+```sql
+-- Table: public.webuser
+
+-- DROP TABLE IF EXISTS public.webuser;
+
+CREATE TABLE IF NOT EXISTS public.webuser
+(
+    email character varying(200) COLLATE pg_catalog."default" NOT NULL,
+    password character varying(64) COLLATE pg_catalog."default" NOT NULL,
+    user_role character varying(30) COLLATE pg_catalog."default" NOT NULL DEFAULT 'opiskelija'::character varying,
+    CONSTRAINT webuser_pkey PRIMARY KEY (email)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.webuser
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.webuser FROM websovellus;
+
+GRANT ALL ON TABLE public.webuser TO postgres;
+
+GRANT REFERENCES, SELECT ON TABLE public.webuser TO websovellus;
+```
+
+### Paikkatieto
+
+```sql
+-- Table: public.paikkatieto
+
+-- DROP TABLE IF EXISTS public.paikkatieto;
+
+CREATE TABLE IF NOT EXISTS public.paikkatieto
+(
+    kirjaus_id integer NOT NULL DEFAULT,
+    device_id integer NOT NULL,
+    drive_start_timest character varying(30) NOT NULL,
+    drive_stop_timest character varying(30) NOT NULL,
+    route_start_position json NOT NULL,
+    route_stop_position json NOT NULL,
+    drive_start_odo integer NOT NULL,
+    drive_stop_odo integer NOT NULL,
+    CONSTRAINT paikkatieto_pkey PRIMARY KEY (kirjaus_id)
+);
+
+```
+
 
 ## Näkymät (views)
 Työpöytäsovelluksen näkymien alkuperäinen dokumentaatio [Autolainaus hallinta -sovelluksen repositoriossa](https://github.com/TiViOpetus/Autolainaus_hallinta)
@@ -533,32 +584,7 @@ GRANT ALL ON TABLE public.webkuljettajat TO postgres;
 GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
 
 ```
-### webuser
 
-```sql
--- Table: public.webuser
-
--- DROP TABLE IF EXISTS public.webuser;
-
-CREATE TABLE IF NOT EXISTS public.webuser
-(
-    email character varying(200) COLLATE pg_catalog."default" NOT NULL,
-    password character varying(64) COLLATE pg_catalog."default" NOT NULL,
-    user_role character varying(30) COLLATE pg_catalog."default" NOT NULL DEFAULT 'opiskelija'::character varying,
-    CONSTRAINT webuser_pkey PRIMARY KEY (email)
-)
-
-TABLESPACE pg_default;
-
-ALTER TABLE IF EXISTS public.webuser
-    OWNER to postgres;
-
-REVOKE ALL ON TABLE public.webuser FROM websovellus;
-
-GRANT ALL ON TABLE public.webuser TO postgres;
-
-GRANT REFERENCES, SELECT ON TABLE public.webuser TO websovellus;
-```
 ### web_autojen_tila 
 ```sql
 -- View: public.web_autojen_tila
@@ -685,24 +711,3 @@ GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
 ```
 > ⚠️  Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija           `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if user_role == 'opiskelija'`.
 
-### Paikkatieto
-
-```sql
--- Table: public.paikkatieto
-
--- DROP TABLE IF EXISTS public.paikkatieto;
-
-CREATE TABLE IF NOT EXISTS public.paikkatieto
-(
-    kirjaus_id integer NOT NULL DEFAULT,
-    device_id integer NOT NULL,
-    drive_start_timest character varying(30) NOT NULL,
-    drive_stop_timest character varying(30) NOT NULL,
-    route_start_position json NOT NULL,
-    route_stop_position json NOT NULL,
-    drive_start_odo integer NOT NULL,
-    drive_stop_odo integer NOT NULL,
-    CONSTRAINT paikkatieto_pkey PRIMARY KEY (kirjaus_id)
-);
-
-```
