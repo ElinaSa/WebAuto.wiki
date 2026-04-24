@@ -32,8 +32,8 @@ webrekisterit | näkymä | select, reference (rx) | web
 webtarkoitukset | näkymä | select, reference (rx) | web
 webuser | taulu | select, reference (rx) | web
 paikkatieto | taulu | select, insert, reference (rwx) | työpöytä, web
-webpaikkatieto | taulu | insert, delete, select, update (adrw)  | web
-osasto | taulu | insert, delete, select, update (adrw) | työpöytä web
+webpaikkatieto | taulu | select, reference (rx) | web
+osasto | taulu | select, reference (rx) | työpöytä web
 
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
@@ -266,8 +266,7 @@ GRANT INSERT, DELETE, SELECT, UPDATE ON TABLE public.osasto TO autolainaus;
 
 GRANT ALL ON TABLE public.osasto TO postgres;
 
-GRANT SELECT ON TABLE public.osasto TO websovellus;
-
+GRANT SELECT, REFERENCES ON TABLE public.osasto TO websovellus;
 ```
 ## Websovelluksen taulut
 
