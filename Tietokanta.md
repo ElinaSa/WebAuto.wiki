@@ -32,8 +32,8 @@ webrekisterit | näkymä | select, reference (rx) | web
 webtarkoitukset | näkymä | select, reference (rx) | web
 webuser | taulu | select, reference (rx) | web
 paikkatieto | taulu | select, insert, reference (rwx) | työpöytä, web
-webpaikkatieto | taulu | select, reference (rx) | web
-osasto | taulu | select, reference (rx) | työpöytä web
+webpaikkatieto | taulu |  | web
+osasto | taulu | select, reference (rx) | työpöytä, web
 
 
 Muihin tietokantaobjekteihin `websovellus`-roolilla ei ole oikeuksia.
