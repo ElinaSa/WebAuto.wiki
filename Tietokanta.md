@@ -787,7 +787,9 @@ CREATE TABLE IF NOT EXISTS public.web_paikkatieto
     b_katunumero character varying(10) COLLATE pg_catalog."default" NOT NULL,
     alku_km integer NOT NULL,
     loppu_km integer NOT NULL,
-    CONSTRAINT webpaikkatieto_pk PRIMARY KEY (paikkatieto_id)
+    CONSTRAINT web_paikkatieto_pk PRIMARY KEY (paikkatieto_id),
+    CONSTRAINT web_paikkatieto_lainausnumero_fk FOREIGN KEY (lainausnumero)
+	REFERENCES public.lainaus (lainausnumero)
 )
 
 TABLESPACE pg_default;
