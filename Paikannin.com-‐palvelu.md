@@ -13,6 +13,9 @@ git add .gitignore
 git commit -m "Poistetaan .env seurannasta ja lisätään se gitignoreen"
 
 ```
+
+Esimerkki EchoAPI-laajennuksen avulla paikannin.comista haetuista autojen sijaintitiedoista:
+
 <img width="1144" height="1074" alt="Beaver_API_tiedot" src="https://github.com/user-attachments/assets/b13bcb9d-9a77-402e-961e-2c673ae19422" />
 
 
