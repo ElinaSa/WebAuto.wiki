@@ -152,6 +152,9 @@ Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen
 
 ![Kysely paikannin.com apin avulla]("C:\Users\elina\OneDrive\Tiedostot\GitHub\WebAuto\docs\pictures\EchoApi.png")
 
+<img width="1222" height="751" alt="image" src="https://github.com/user-attachments/assets/389e82af-303f-49c8-9576-f6ffda459afe" />
+
+
 
 ## Ajoneuvon ajopäiväkirjatietojen hakeminen
 
