@@ -147,7 +147,7 @@ response = requests.get(url, headers=headers)
 print(response.json())
 ```
 
-Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on EchoAPI-laajennuksen avulla tehty kysely ajoneuvon sijainnista:
+Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on EchoAPI-laajennuksen avulla tehty kysely tietyn ajoneuvon (id 104619) sijainnista :
 
 
 ![Kysely paikannin.com apin avulla]("C:\Users\elina\OneDrive\Tiedostot\GitHub\WebAuto\docs\pictures\EchoApi.png")
