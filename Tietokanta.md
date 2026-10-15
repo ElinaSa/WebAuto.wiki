@@ -770,7 +770,7 @@ GRANT SELECT, REFERENCES ON TABLE public.webaktiivinen_ajo TO websovellus;
 
 ### web_paikkatieto
 
-´´´sql
+```sql
 -- Table: public.web_paikkatieto
 
 -- DROP TABLE IF EXISTS public.web_paikkatieto;
