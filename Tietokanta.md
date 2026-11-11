@@ -644,6 +644,8 @@ GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
 ```
 
 ### web_autojen_tila 
+Näkymään on lisätty osasto-tieto. 
+
 ```sql
 -- View: public.web_autojen_tila
 
@@ -653,6 +655,7 @@ CREATE OR REPLACE VIEW public.web_autojen_tila
  AS
 (
          SELECT auto.rekisterinumero,
+            auto.osasto,
             auto.merkki,
             auto.malli,
             auto.henkilomaara,
@@ -663,6 +666,7 @@ CREATE OR REPLACE VIEW public.web_autojen_tila
           WHERE auto.kaytettavissa = true
         EXCEPT
          SELECT auto.rekisterinumero,
+            auto.osasto,
             auto.merkki,
             auto.malli,
             auto.henkilomaara,
@@ -674,6 +678,7 @@ CREATE OR REPLACE VIEW public.web_autojen_tila
           WHERE auto.kaytettavissa = true AND lainaus.palautus IS NULL
 ) UNION
  SELECT auto.rekisterinumero,
+    auto.osasto,
     auto.merkki,
     auto.malli,
     auto.henkilomaara,
