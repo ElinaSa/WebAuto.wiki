@@ -269,6 +269,7 @@ GRANT ALL ON TABLE public.osasto TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.osasto TO websovellus;
 ```
 ## Websovelluksen taulut
+Osasto lisätty.
 
 ### webuser
 
@@ -282,6 +283,7 @@ CREATE TABLE IF NOT EXISTS public.webuser
     email character varying(200) COLLATE pg_catalog."default" NOT NULL,
     password character varying(64) COLLATE pg_catalog."default" NOT NULL,
     user_role character varying(30) COLLATE pg_catalog."default" NOT NULL DEFAULT 'opiskelija'::character varying,
+    department character varying(50) COLLATE pg_catalog."default",   
     CONSTRAINT webuser_pkey PRIMARY KEY (email)
 )
 
